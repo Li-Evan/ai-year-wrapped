@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-year-wrapped"
+version = "0.1.0"
+description = "把本地 AI Agent 使用日志一键变成 5 种不同画风的年度总结（匿名吐槽群、薅羊毛热敏小票、大脑外包体检单、赛博黑匣子五大战役、年度黑胶概念专辑）。"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+zstd = ["zstandard>=0.22.0"]
+
+[project.scripts]
+ai-year-wrapped = "ai_year_wrapped.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"ai_year_wrapped/renderers/*.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
